@@ -1,0 +1,51 @@
+<h1>{{ isAdmin ? 'Tous les prêts' : 'Mes prêts' }}</h1>
+
+<p>
+  <a class="button" routerLink="/loans/new">Emprunter un jeu</a>
+  |
+  <a routerLink="/loans/by-location">Voir les prêts par ville</a>
+</p>
+
+@if (loans$ | async; as loans) {
+  @if (loans.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Jeu</th>
+          @if (isAdmin) { <th>Emprunteur</th> }
+          <th>Ville</th>
+          <th>Emprunté le</th>
+          <th>À rendre le</th>
+          <th>Retourné le</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (loan of loans; track loan.id) {
+          <tr>
+            <td>{{ getNomJeu(loan) }}</td>
+            @if (isAdmin) { <td>{{ getUsername(loan) }}</td> }
+            <td>{{ loan.ville }}</td>
+            <td>{{ loan.borrowedAt | date:'dd/MM/yyyy' }}</td>
+            <td>{{ loan.dueAt | date:'dd/MM/yyyy' }}</td>
+            <td>{{ loan.returnedAt ? (loan.returnedAt | date:'dd/MM/yyyy') : '—' }}</td>
+            <td>
+              <span class="badge badge-{{ loan.status }}">{{ loan.status }}</span>
+            </td>
+            <td>
+              @if (loan.status !== 'retourné') {
+                <button type="button" (click)="markReturned(loan)">Marquer retourné</button>
+              }
+              <button type="button" (click)="deleteLoan(loan)">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>Aucun prêt.</p>
+  }
+} @else {
+  <p>Chargement des prêts...</p>
+}

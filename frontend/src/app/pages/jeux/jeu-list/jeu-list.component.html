@@ -1,0 +1,50 @@
+<h1>Liste des jeux</h1>
+
+@if (authService.isAdmin()) {
+  <p>
+    <a class="button" routerLink="/jeux/new">Ajouter un jeu</a>
+  </p>
+}
+
+@if (jeux$ | async; as jeux) {
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Auteur principal</th>
+        <th>Éditeur</th>
+        <th>Joueurs</th>
+        <th>Durée</th>
+        <th>Mécanique</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (jeu of jeux; track jeu.id) {
+        <tr>
+          <td>{{ jeu.nom }}</td>
+          <td>{{ jeu.auteurPrincipal }}</td>
+          <td>{{ jeu.editeur }}</td>
+          <td>{{ jeu.nombreJoueursMin }} - {{ jeu.nombreJoueursMax }}</td>
+          <td>{{ jeu.dureeMin }} - {{ jeu.dureeMax }} min</td>
+          <td>{{ jeu.mecaniquePrincipale }}</td>
+          <td>
+            <a [routerLink]="['/jeux', jeu.id]">Détails</a>
+
+            @if (authService.isAdmin()) {
+              |
+              <a [routerLink]="['/jeux', jeu.id, 'edit']">Modifier</a>
+              |
+              <button type="button" (click)="deleteJeu(jeu.id!)">
+                Supprimer
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p>Chargement des jeux...</p>
+}

@@ -1,0 +1,65 @@
+<h1>{{ isEdit ? 'Modifier un jeu' : 'Ajouter un jeu' }}</h1>
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    Nom
+    <input type="text" formControlName="nom">
+  </label>
+
+  <label>
+    Auteur principal
+    <input type="text" formControlName="auteurPrincipal">
+  </label>
+
+  <label>
+    Éditeur
+    <input type="text" formControlName="editeur">
+  </label>
+
+  <label>
+    Année de publication
+    <input type="number" formControlName="anneePublication">
+  </label>
+
+  <label>
+    Nombre minimum de joueurs
+    <input type="number" formControlName="nombreJoueursMin">
+  </label>
+
+  <label>
+    Nombre maximum de joueurs
+    <input type="number" formControlName="nombreJoueursMax">
+  </label>
+
+  <label>
+    Durée minimum
+    <input type="number" formControlName="dureeMin">
+  </label>
+
+  <label>
+    Durée maximum
+    <input type="number" formControlName="dureeMax">
+  </label>
+
+  <label>
+    Mécanique principale
+    <select formControlName="mecaniquePrincipale">
+      @for (mecanique of jeuService.mecaniques; track mecanique) {
+        <option [value]="mecanique">{{ mecanique }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Description
+    <textarea formControlName="description"></textarea>
+  </label>
+
+  <button type="submit">
+    {{ isEdit ? 'Modifier' : 'Ajouter' }}
+  </button>
+</form>

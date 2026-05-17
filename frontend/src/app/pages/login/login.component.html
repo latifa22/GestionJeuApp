@@ -1,0 +1,19 @@
+<h1>Connexion</h1>
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    Nom utilisateur
+    <input type="text" formControlName="username">
+  </label>
+
+  <label>
+    Mot de passe
+    <input type="password" formControlName="password">
+  </label>
+
+  <button type="submit">Se connecter</button>
+</form>

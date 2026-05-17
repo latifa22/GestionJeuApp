@@ -1,0 +1,49 @@
+<h1>Mes parties</h1>
+
+<p>
+  <a class="button" routerLink="/parties/new">Ajouter une partie</a>
+</p>
+
+@if (parties$ | async; as parties) {
+  @if (parties.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Jeu</th>
+          <th>Date</th>
+          <th>Ville</th>
+          <th>Lieu</th>
+          <th>Joueurs</th>
+          <th>Durée</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (partie of parties; track partie.id) {
+          <tr>
+            <td>{{ getNomJeu(partie) }}</td>
+            <td>{{ partie.startedAt }}</td>
+            <td>{{ partie.ville }}</td>
+            <td>{{ partie.lieuDetail }}</td>
+            <td>{{ partie.nbJoueurs }}</td>
+            <td>{{ partie.dureeEffective }} min</td>
+            <td>
+              <a [routerLink]="['/parties', partie.id]">Détails</a>
+              |
+              <a [routerLink]="['/parties', partie.id, 'edit']">Modifier</a>
+              |
+              <button type="button" (click)="deletePartie(partie)">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>Aucune partie créée par cet utilisateur.</p>
+  }
+} @else {
+  <p>Chargement des parties...</p>
+}

@@ -1,0 +1,41 @@
+<h1>Emprunter un jeu</h1>
+
+<form (ngSubmit)="submit()">
+  <label>
+    Jeu
+    @if (jeux$ | async; as jeux) {
+      <select [(ngModel)]="jeuId" name="jeuId" required>
+        <option [ngValue]="null" disabled>-- Choisir un jeu --</option>
+        @for (jeu of jeux; track jeu.id) {
+          <option [ngValue]="jeu.id">{{ jeu.nom }}</option>
+        }
+      </select>
+    } @else {
+      <span>Chargement...</span>
+    }
+  </label>
+
+  <label>
+    Ville d'emprunt
+    <input type="text" [(ngModel)]="ville" name="ville" required />
+  </label>
+
+  <label>
+    Date d'emprunt
+    <input type="date" [(ngModel)]="borrowedAt" name="borrowedAt" required />
+  </label>
+
+  <label>
+    Date de retour prévue
+    <input type="date" [(ngModel)]="dueAt" name="dueAt" required />
+  </label>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <div>
+    <button type="submit">Emprunter</button>
+    <a routerLink="/loans">Annuler</a>
+  </div>
+</form>

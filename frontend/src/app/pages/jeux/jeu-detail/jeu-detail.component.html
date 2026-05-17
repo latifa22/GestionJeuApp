@@ -1,0 +1,56 @@
+@if (jeu$ | async; as jeu) {
+  <h1>{{ jeu.nom }}</h1>
+
+  <p><strong>Auteur principal :</strong> {{ jeu.auteurPrincipal }}</p>
+  <p><strong>Éditeur :</strong> {{ jeu.editeur }}</p>
+  <p><strong>Année de publication :</strong> {{ jeu.anneePublication }}</p>
+  <p><strong>Nombre de joueurs :</strong> {{ jeu.nombreJoueursMin }} - {{ jeu.nombreJoueursMax }}</p>
+  <p><strong>Durée :</strong> {{ jeu.dureeMin }} - {{ jeu.dureeMax }} minutes</p>
+  <p><strong>Mécanique principale :</strong> {{ jeu.mecaniquePrincipale }}</p>
+
+  <h2>Description</h2>
+  <p>{{ jeu.description }}</p>
+
+  <h2>Disponibilité par ville</h2>
+
+  @if (availability$ | async; as availability) {
+    @if (availability.villes.length > 0) {
+      <table>
+        <thead>
+          <tr>
+            <th>Ville</th>
+            <th>Prêts en cours</th>
+            <th>Prêts retournés</th>
+            <th>Disponible</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ligne of availability.villes; track ligne.ville) {
+            <tr>
+              <td>{{ ligne.ville }}</td>
+              <td>{{ ligne.enCours }}</td>
+              <td>{{ ligne.retournes }}</td>
+              <td>
+                @if (ligne.disponible) {
+                  <span class="badge badge-dispo">Oui</span>
+                } @else {
+                  <span class="badge badge-indispo">Non</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p>Aucun prêt enregistré pour ce jeu.</p>
+    }
+  } @else {
+    <p>Chargement de la disponibilité...</p>
+  }
+
+  <p>
+    <a routerLink="/jeux">Retour à la liste</a>
+  </p>
+} @else {
+  <p>Chargement du jeu...</p>
+}

@@ -1,0 +1,19 @@
+@if (partie$ | async; as partie) {
+  <h1>Détail de la partie</h1>
+
+  <p><strong>Jeu :</strong> {{ getNomJeu(partie) }}</p>
+  <p><strong>Date :</strong> {{ partie.startedAt }}</p>
+  <p><strong>Ville :</strong> {{ partie.ville }}</p>
+  <p><strong>Lieu :</strong> {{ partie.lieuDetail }}</p>
+  <p><strong>Nombre de joueurs :</strong> {{ partie.nbJoueurs }}</p>
+  <p><strong>Durée effective :</strong> {{ partie.dureeEffective }} minutes</p>
+
+  <h2>Commentaire</h2>
+  <p>{{ partie.commentaire }}</p>
+
+  <p>
+    <a routerLink="/parties">Retour à mes parties</a>
+  </p>
+} @else {
+  <p>Chargement de la partie...</p>
+}

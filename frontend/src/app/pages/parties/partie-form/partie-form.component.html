@@ -1,0 +1,53 @@
+<h1>{{ isEdit ? 'Modifier une partie' : 'Ajouter une partie' }}</h1>
+ 
+@if (errorMessage) {
+  <p style="color: red;">{{ errorMessage }}</p>
+}
+ 
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    Date et heure
+    <input type="datetime-local" formControlName="startedAt">
+  </label>
+ 
+  <label>
+    Ville
+    <input type="text" formControlName="ville">
+  </label>
+ 
+  <label>
+    Détail du lieu
+    <input type="text" formControlName="lieuDetail">
+  </label>
+ 
+  <label>
+    Jeu
+    <select formControlName="jeuId">
+      @if (jeux$ | async; as jeux) {
+        @for (jeu of jeux; track jeu.id) {
+          <option [value]="jeu.id">{{ jeu.nom }}</option>
+        }
+      }
+    </select>
+  </label>
+ 
+  <label>
+    Nombre de joueurs
+    <input type="number" formControlName="nbJoueurs">
+  </label>
+ 
+  <label>
+    Durée effective
+    <input type="number" formControlName="dureeEffective">
+  </label>
+ 
+  <label>
+    Commentaire
+    <textarea formControlName="commentaire"></textarea>
+  </label>
+ 
+  <button type="submit">
+    {{ isEdit ? 'Modifier' : 'Ajouter' }}
+  </button>
+</form>
+ 

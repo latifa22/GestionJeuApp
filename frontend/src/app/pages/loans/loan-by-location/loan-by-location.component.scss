@@ -1,0 +1,11 @@
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: white;
+}
+.badge-borrowed { background: #1976d2; }
+.badge-returned { background: #2e7d32; }
+.badge-late     { background: #c62828; }

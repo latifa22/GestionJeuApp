@@ -1,0 +1,46 @@
+<h1>Prêts par ville</h1>
+
+<p>
+  <a routerLink="/loans">Retour à la liste des prêts</a>
+</p>
+
+<form (ngSubmit)="search()">
+  <label>
+    Ville
+    <input type="text" [(ngModel)]="ville" name="ville" placeholder="Ex : Orléans" required />
+  </label>
+  <button type="submit">Rechercher</button>
+</form>
+
+@if (loans$ | async; as loans) {
+  <h2>{{ loans.length }} prêt(s) trouvé(s) pour « {{ ville }} »</h2>
+
+  @if (loans.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Jeu</th>
+          <th>Emprunteur</th>
+          <th>Emprunté le</th>
+          <th>À rendre le</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (loan of loans; track loan.id) {
+          <tr>
+            <td>{{ loan.jeu?.nom }}</td>
+            <td>{{ loan.emprunteur?.username }}</td>
+            <td>{{ loan.borrowedAt | date:'dd/MM/yyyy' }}</td>
+            <td>{{ loan.dueAt | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <span class="badge badge-{{ loan.status }}">{{ loan.status }}</span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+} @else {
+  <p>Saisissez une ville pour voir les prêts.</p>
+}
